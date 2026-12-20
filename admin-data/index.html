@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoneSynapse Admin — Inquiry Data Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#02040a">
+
+  <link rel="icon" type="image/jpeg" href="../assets/img/zonesynapse-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <script>
+    (function () {
+      var pref = localStorage.getItem('zs-theme-mode') || 'auto';
+      var isLight = pref === 'light' ? true : pref === 'dark' ? false :
+        ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) || (new Date().getHours() >= 6 && new Date().getHours() < 19));
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #02040a;
+      --surface: rgba(10, 15, 28, 0.84);
+      --surface-solid: #0a0f1c;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f1f5f9;
+      --muted: #9aa8c1;
+      --cyan: #22e6ff;
+      --violet: #a855f7;
+      --magenta: #f472b6;
+      --emerald: #34d399;
+      --grad: linear-gradient(135deg, #22e6ff 0%, #6366f1 46%, #e879f9 100%);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f7fc;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --violet: #7c3aed;
+      --magenta: #c026d3;
+      --emerald: #059669;
+      --grad: linear-gradient(135deg, #0284c7 0%, #4f46e5 46%, #c026d3 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 { font-family: 'Sora', sans-serif; letter-spacing: -0.025em; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(34, 230, 255, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(244, 114, 182, 0.12), transparent 45%);
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .lock-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--grad);
+      margin: 0 auto 18px;
+      box-shadow: 0 0 28px rgba(34, 230, 255, 0.3);
+    }
+
+    .lock-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pin-wrap {
+      position: relative;
+      margin: 22px 0 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px 48px 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.35em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    html[data-theme="light"] .pin-input { background: #ffffff; }
+
+    .pin-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(34, 230, 255, 0.14);
+    }
+
+    .pin-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .btn-primary-zs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary-zs:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35);
+      color: #fff;
+    }
+
+    .btn-ghost-zs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    html[data-theme="light"] .btn-ghost-zs { background: #ffffff; }
+    .btn-ghost-zs:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .shake { animation: shakeAnim 0.36s ease; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Dashboard */
+    .admin-wrap { display: none; padding: 24px 0 60px; }
+    .admin-wrap.show { display: block; }
+    .lock-screen.hide { display: none; }
+
+    .kpi-card { padding: 20px; }
+    .kpi-val { font-family: 'Sora', sans-serif; font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+    .kpi-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .toolbar-input, .toolbar-select {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .toolbar-input:focus, .toolbar-select:focus { border-color: var(--cyan); }
+
+    .table-box { overflow-x: auto; }
+    table.zs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .zs-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .zs-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .zs-table tbody tr {
+      cursor: pointer;
+      transition: background 0.16s;
+    }
+
+    .zs-table tbody tr:hover {
+      background: rgba(34, 230, 255, 0.06);
+    }
+
+    .service-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 230, 255, 0.12);
+      border: 1px solid rgba(34, 230, 255, 0.3);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .msg-preview {
+      max-width: 260px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+    }
+
+    .modal-content.zs-modal {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== PASSCODE GATE ==================== -->
+  <section class="lock-screen" id="lock-screen">
+    <div class="glass-card lock-card" id="lock-card">
+      <div class="lock-logo">
+        <img src="../assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse Logo">
+      </div>
+      <div class="mono text-uppercase mb-2" style="font-size:0.7rem;letter-spacing:0.18em;color:var(--cyan);">Admin Data Portal</div>
+      <h1 class="h4 mb-2">Enter Access Passcode</h1>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0;">Protected inquiry dashboard for ZoneSynapse Google Sheet records.</p>
+
+      <form id="lock-form" autocomplete="off">
+        <div class="pin-wrap">
+          <input type="password" id="pin-input" class="pin-input" inputmode="numeric" maxlength="12" placeholder="••••••" required autofocus>
+          <button type="button" class="pin-eye" id="pin-eye" aria-label="Show or hide passcode">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+        <div id="pin-error" class="mono mb-3" style="font-size:0.76rem;color:#f87171;display:none;">Incorrect passcode. Try again.</div>
+        <button type="submit" class="btn-primary-zs w-100">
+          Unlock Portal <i class="bi bi-unlock-fill"></i>
+        </button>
+      </form>
+
+      <div class="mt-4">
+        <a href="../" class="btn-ghost-zs"><i class="bi bi-arrow-left"></i> Back to Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN DATA DASHBOARD ==================== -->
+  <main class="admin-wrap" id="admin-wrap">
+    <div class="container">
+      <!-- Top Header -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <div class="lock-logo m-0" style="width:46px;height:46px;">
+            <img src="../assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse">
+          </div>
+          <div>
+            <h1 class="h4 mb-0">Zone<span class="grad-text">Synapse</span> Inquiries</h1>
+            <div class="mono" style="font-size:0.72rem;color:var(--muted);" id="sync-status">Connecting to Google Sheet…</div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn-ghost-zs" id="refresh-btn"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+          <button type="button" class="btn-ghost-zs" id="export-csv-btn"><i class="bi bi-download"></i> Export CSV</button>
+          <a href="../" class="btn-ghost-zs"><i class="bi bi-globe2"></i> Site</a>
+          <button type="button" class="btn-ghost-zs" id="lock-btn"><i class="bi bi-lock-fill"></i> Lock</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="glass-card kpi-card">
+            <div class="kpi-val grad-text" id="kpi-total">0</div>
+            <div class="kpi-lbl">Total Form Submissions</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card kpi-card">
+            <div class="kpi-val" style="color:var(--emerald);" id="kpi-today">0</div>
+            <div class="kpi-lbl">Received Today</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card kpi-card">
+            <div class="kpi-val" style="font-size:1.15rem;padding-top:6px;" id="kpi-top">—</div>
+            <div class="kpi-lbl">Most Requested Service</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar + Table -->
+      <div class="glass-card p-3 p-md-4">
+        <div class="row g-3 mb-3 align-items-center">
+          <div class="col-md-7">
+            <input type="search" id="search-input" class="toolbar-input w-100" placeholder="Search by name, email, phone, service, or message…">
+          </div>
+          <div class="col-md-5">
+            <select id="service-filter" class="toolbar-select w-100">
+              <option value="">All Services</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-box">
+          <table class="zs-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody id="data-tbody">
+              <tr><td colspan="7" class="text-center py-4" style="color:var(--muted);">Loading records…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Row Detail Modal -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content zs-modal">
+        <div class="modal-header border-bottom border-secondary border-opacity-25">
+          <h5 class="modal-title" id="modal-name">Inquiry Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mono mb-2" style="font-size:0.74rem;color:var(--cyan);" id="modal-time"></div>
+          <div class="mb-2"><strong>Service:</strong> <span class="service-pill" id="modal-service"></span></div>
+          <div class="mb-2"><strong>Email:</strong> <a id="modal-email" href="#"></a></div>
+          <div class="mb-3"><strong>Phone:</strong> <a id="modal-phone" href="#"></a></div>
+          <div class="p-3 rounded-3" style="background:rgba(148,163,184,0.08);border:1px solid var(--border);white-space:pre-wrap;font-size:0.9rem;" id="modal-message"></div>
+        </div>
+        <div class="modal-footer border-top border-secondary border-opacity-25">
+          <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn-primary-zs" style="padding:9px 18px;font-size:0.84rem;">
+            <i class="bi bi-whatsapp"></i> Reply on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PASSCODE = '572701';
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwp0roXxELZHtqP594amTUJr2z_3MC-17WfrolKlU_lWcqmQegGkXj9-nnGFfKxrWHMzA/exec';
+      const SESSION_KEY = 'zs-admin-unlocked';
+
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const lockForm = document.getElementById('lock-form');
+      const pinInput = document.getElementById('pin-input');
+      const pinEye = document.getElementById('pin-eye');
+      const pinError = document.getElementById('pin-error');
+      const adminWrap = document.getElementById('admin-wrap');
+
+      const syncStatus = document.getElementById('sync-status');
+      const tbody = document.getElementById('data-tbody');
+      const searchInput = document.getElementById('search-input');
+      const serviceFilter = document.getElementById('service-filter');
+
+      let allRows = [];
+      let detailModal = null;
+
+      function unlock() {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        lockScreen.classList.add('hide');
+        adminWrap.classList.add('show');
+        fetchSheetData();
+      }
+
+      function lock() {
+        sessionStorage.removeItem(SESSION_KEY);
+        pinInput.value = '';
+        adminWrap.classList.remove('show');
+        lockScreen.classList.remove('hide');
+        pinInput.focus();
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        unlock();
+      }
+
+      pinEye.addEventListener('click', () => {
+        const show = pinInput.type === 'password';
+        pinInput.type = show ? 'text' : 'password';
+        pinEye.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      });
+
+      lockForm.addEventListener('submit', e => {
+        e.preventDefault();
+        if (pinInput.value.trim() === PASSCODE) {
+          pinError.style.display = 'none';
+          unlock();
+        } else {
+          pinError.style.display = 'block';
+          lockCard.classList.remove('shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('shake');
+          pinInput.select();
+        }
+      });
+
+      document.getElementById('lock-btn').addEventListener('click', lock);
+      document.getElementById('refresh-btn').addEventListener('click', fetchSheetData);
+
+      async function fetchSheetData() {
+        syncStatus.textContent = 'Syncing live data from Google Sheet…';
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color:var(--muted);">Loading records…</td></tr>';
+
+        try {
+          const res = await fetch(`${SCRIPT_URL}?key=${encodeURIComponent(PASSCODE)}`, { method: 'GET' });
+          const text = await res.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (_) {
+            throw new Error('READ_FAILED');
+          }
+
+          if (json.result !== 'success' || !Array.isArray(json.rows)) {
+            throw new Error(json.error || 'READ_FAILED');
+          }
+
+          allRows = json.rows;
+          populateFilters(allRows);
+          updateKPIs(allRows);
+          renderTable();
+          syncStatus.textContent = `Live • Last synced ${new Date().toLocaleTimeString()}`;
+        } catch (err) {
+          syncStatus.textContent = 'Unable to sync right now';
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color:var(--muted);">Could not load Google Sheet records. Click Refresh to try again.</td></tr>';
+        }
+      }
+
+      function populateFilters(rows) {
+        const current = serviceFilter.value;
+        const services = Array.from(new Set(rows.map(r => r.subject).filter(Boolean))).sort();
+        serviceFilter.innerHTML = '<option value="">All Services</option>' +
+          services.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        serviceFilter.value = current;
+      }
+
+      function updateKPIs(rows) {
+        document.getElementById('kpi-total').textContent = rows.length;
+        const todayStr = new Date().toDateString();
+        const todayCount = rows.filter(r => r.timestamp && new Date(r.timestamp).toDateString() === todayStr).length;
+        document.getElementById('kpi-today').textContent = todayCount;
+
+        const counts = {};
+        rows.forEach(r => { if (r.subject) counts[r.subject] = (counts[r.subject] || 0) + 1; });
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById('kpi-top').textContent = top ? `${top[0]} (${top[1]})` : '—';
+      }
+
+      function getFilteredRows() {
+        const q = searchInput.value.trim().toLowerCase();
+        const svc = serviceFilter.value;
+        return allRows.filter(r => {
+          if (svc && r.subject !== svc) return false;
+          if (!q) return true;
+          return [r.name, r.email, r.phone, r.subject, r.message].some(v => String(v || '').toLowerCase().includes(q));
+        });
+      }
+
+      function renderTable() {
+        const rows = getFilteredRows();
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4" style="color:var(--muted);">No matching records found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((r, i) => {
+          const dt = r.timestamp ? new Date(r.timestamp).toLocaleString() : '—';
+          return `
+            <tr data-idx="${i}">
+              <td class="mono" style="color:var(--muted);">${r.id || i + 1}</td>
+              <td class="mono" style="font-size:0.76rem;white-space:nowrap;">${escapeHtml(dt)}</td>
+              <td style="font-weight:600;white-space:nowrap;">${escapeHtml(r.name)}</td>
+              <td><a href="mailto:${escapeHtml(r.email)}" onclick="event.stopPropagation()">${escapeHtml(r.email)}</a></td>
+              <td style="white-space:nowrap;"><a href="tel:${escapeHtml(r.phone)}" onclick="event.stopPropagation()">${escapeHtml(r.phone || '—')}</a></td>
+              <td><span class="service-pill">${escapeHtml(r.subject || 'General')}</span></td>
+              <td><div class="msg-preview">${escapeHtml(r.message)}</div></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-idx]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const row = rows[Number(tr.dataset.idx)];
+            if (!row) return;
+            openDetail(row);
+          });
+        });
+      }
+
+      function openDetail(r) {
+        if (!detailModal) detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
+        document.getElementById('modal-name').textContent = r.name || 'Inquiry';
+        document.getElementById('modal-time').textContent = r.timestamp ? new Date(r.timestamp).toLocaleString() : '';
+        document.getElementById('modal-service').textContent = r.subject || 'General';
+        const em = document.getElementById('modal-email');
+        em.textContent = r.email || '—';
+        em.href = r.email ? `mailto:${r.email}` : '#';
+        const ph = document.getElementById('modal-phone');
+        ph.textContent = r.phone || '—';
+        ph.href = r.phone ? `tel:${r.phone}` : '#';
+        document.getElementById('modal-message').textContent = r.message || '';
+
+        const cleanPhone = String(r.phone || '').replace(/\D/g, '');
+        const waBtn = document.getElementById('modal-wa');
+        if (cleanPhone) {
+          waBtn.style.display = 'inline-flex';
+          waBtn.href = `https://wa.me/${cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone}`;
+        } else {
+          waBtn.style.display = 'none';
+        }
+        detailModal.show();
+      }
+
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const rows = getFilteredRows();
+        if (!rows.length) return;
+        const header = ['Timestamp', 'Name', 'Email', 'Phone', 'Service', 'Message'];
+        const csvLines = [header.join(',')].concat(
+          rows.map(r => [r.timestamp, r.name, r.email, r.phone, r.subject, r.message]
+            .map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','))
+        );
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `zonesynapse-inquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      searchInput.addEventListener('input', renderTable);
+      serviceFilter.addEventListener('change', renderTable);
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+    })();
+  </script>
+</body>
+
+</html>

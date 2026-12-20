@@ -3,822 +3,1610 @@
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Zone Synapse</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZoneSynapse — Applied AI, Intelligent Automation &amp; Enterprise Software</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description" content="ZoneSynapse is an applied AI and software engineering company building intelligent automation, autonomous agents, custom institutional ERPs, high-performance web platforms, offline-first business software, and decision intelligence from Tamil Nadu for the world.">
+  <meta name="keywords" content="ZoneSynapse, Mr. Surya P, Surya P ZoneSynapse, applied AI company India, intelligent automation, AI agents, custom ERP software, OutcomeX, outcome-based education ERP, full-stack web engineering, retail billing automation, offline-first business software, data intelligence, UI UX engineering, Cuddalore, Tamil Nadu">
+  <meta name="author" content="Mr. Surya P — ZoneSynapse">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#02040a">
+  <link rel="canonical" href="https://zonesynapse.github.io/">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZoneSynapse">
+  <meta property="og:url" content="https://zonesynapse.github.io/">
+  <meta property="og:title" content="ZoneSynapse — Applied AI, Automation &amp; Software Engineering">
+  <meta property="og:description" content="Ideas • Code • Impact. We engineer calm, resilient software where intelligence and automation quietly multiply human capability.">
+  <meta property="og:image" content="https://zonesynapse.github.io/assets/img/zonesynapse-logo.jpg">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZoneSynapse — Applied AI, Automation &amp; Software Engineering">
+  <meta name="twitter:description" content="Intelligence engineered into every layer—AI agents, automation, web platforms, custom ERPs, and resilient business software.">
+  <meta name="twitter:image" content="https://zonesynapse.github.io/assets/img/zonesynapse-logo.jpg">
 
   <!-- Favicons -->
-  <link href="assets/img/logo-removebg-preview.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="icon" type="image/jpeg" href="assets/img/zonesynapse-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/zonesynapse-logo.jpg">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Fonts: Sora (Display), Plus Jakarta Sans (Body/UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
+  <!-- Vendor CSS -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
+  <!-- Instant Anti-Flash Theme Detection (Device + Local Time) -->
+  <script>
+    (function () {
+      var pref = localStorage.getItem('zs-theme-mode') || 'auto';
+      var isLight;
+      if (pref === 'light') isLight = true;
+      else if (pref === 'dark') isLight = false;
+      else {
+        var devLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var hr = new Date().getHours();
+        isLight = devLight || (hr >= 6 && hr < 19);
+      }
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-active');
+      }
+    })();
+  </script>
+
+  <!-- Bespoke ZoneSynapse AI Stylesheet -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <!-- JSON-LD Structured Data for Rich SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://zonesynapse.github.io/#organization",
+        "name": "ZoneSynapse",
+        "slogan": "Ideas • Code • Impact",
+        "founder": {
+          "@type": "Person",
+          "name": "Mr. Surya P",
+          "jobTitle": "Chief Executive Officer"
+        },
+        "url": "https://zonesynapse.github.io/",
+        "logo": "https://zonesynapse.github.io/assets/img/zonesynapse-logo.jpg",
+        "image": "https://zonesynapse.github.io/assets/img/zonesynapse-logo.jpg",
+        "description": "Applied AI and software engineering company delivering autonomous workflows, custom institutional ERPs, high-performance web platforms, offline-first business systems, and decision intelligence.",
+        "telephone": "+91-8680820922",
+        "priceRange": "₹5,999 - ₹39,999+",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "510 Main Road, Pudhukuppam",
+          "addressLocality": "Kurinjipadi, Cuddalore",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "607302",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 11.570850,
+          "longitude": 79.606145
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        "areaServed": ["Cuddalore", "Tamil Nadu", "India"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "ZoneSynapse Engineering Capabilities",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Platforms & Digital Commerce" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Applied AI Agents & Workflow Automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Decision Intelligence & Data Analytics" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Enterprise & Institutional Systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Product Design & Brand Engineering" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Research Engineering & AI Prototyping" } }
+          ]
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Selected Software Systems Engineered by ZoneSynapse",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Refurb360 Digital Commerce Platform",
+            "url": "https://refurb360.in"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "OutcomeX — Automated OBE & Academic ERP Platform",
+            "url": "https://zonesynapse-ckcet-obe.pages.dev"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Offline-First Retail Billing & Inventory Suite"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does ZoneSynapse engineer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ZoneSynapse builds complete software ecosystems: applied AI agents, automated operational workflows, high-speed web platforms, custom institutional ERPs, resilient offline-first retail software, analytics dashboards, product design, and research-grade prototypes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you embed automation into every product?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We design from first principles—identifying repetitive human bottlenecks and replacing them with quiet, deterministic automation and AI reasoning so teams focus on judgment, customers, and growth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does delivery typically take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A focused web platform typically ships in 2 to 4 weeks. Multi-module ERPs, AI integrations, and custom operational suites progress in disciplined weekly milestones with live preview builds throughout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you architect both cloud platforms and offline-capable software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Architecture follows reality—we deploy globally distributed cloud systems when scale and collaboration matter, and resilient offline-first desktop suites when zero-latency reliability on local hardware is essential."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you maintain reliability, security, and long-term ownership?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every release goes through structured QA, privacy-first data architecture, clean maintainable code, team onboarding, and proactive ongoing engineering support."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
-<body class="index-page">
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container position-relative d-flex align-items-center justify-content-between">
+  <!-- 7-Second Neural Welcome + Robot Build + Verification Intro Sequence -->
+  <div id="build-intro" class="build-intro" role="status" aria-label="Welcome to the ZoneSynapse AI Universe">
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn">Skip Intro →</button>
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <img src="assets/img/ZoneTech-2-1-removebg-preview.png" alt="Zone Synapse Logo" class="img-fluid">
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <!-- <li><a href="#portfolio">Portfolio</a></li> -->
-          <!-- <li><a href="#team">Team</a></li> -->
-          <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li> -->
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <div class="header-social-links">
-        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+    <!-- Act 1 (0s - 1.3s): Animated Agent Welcome — "Welcome to ZoneSynapse" -->
+    <div class="intro-welcome" id="intro-welcome">
+      <div class="welcome-agent-stage">
+        <div class="welcome-radar r1"></div>
+        <div class="welcome-radar r2"></div>
+        <div class="welcome-emblem">
+          <img src="assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse Emblem">
+        </div>
       </div>
 
+      <div class="welcome-agent-stream" aria-hidden="true">
+        <span class="wa-chip c1"><i class="bi bi-robot"></i> Welcome Agent</span>
+        <span class="wa-beam"></span>
+        <span class="wa-chip c2"><i class="bi bi-cpu"></i> Neural Sync</span>
+        <span class="wa-beam"></span>
+        <span class="wa-chip c3"><i class="bi bi-lightning-charge"></i> Ready</span>
+      </div>
+
+      <h1 class="welcome-title" id="welcome-title">
+        <span class="wt-prefix" id="wt-prefix">Welcome to</span>
+        <span class="gradient-text wt-brand" id="wt-brand">ZoneSynapse</span>
+      </h1>
+      <div class="welcome-scan-bar" aria-hidden="true"><span></span></div>
+    </div>
+
+    <!-- Act 2 (2s - 7s): Builder Robot + Holographic Blueprint + Verification -->
+    <div class="intro-builder-phase" id="intro-builder-phase">
+    <div class="intro-stage">
+      <!-- Holographic Blueprint Assembled Live by Robot -->
+      <div class="intro-blueprint" id="intro-blueprint">
+        <div class="bp-grid-bg" aria-hidden="true"></div>
+        <div class="bp-laser" id="bp-laser" aria-hidden="true"></div>
+        <div class="bp-spark" id="bp-spark" aria-hidden="true"></div>
+
+        <div class="bp-chrome">
+          <span class="mock-dot r"></span>
+          <span class="mock-dot y"></span>
+          <span class="mock-dot g"></span>
+          <span class="bp-chrome-url">ZONESYNAPSE • NEURAL UNIVERSE CORE</span>
+        </div>
+
+        <!-- Step 1: Navbar -->
+        <div class="bp-block bp-nav" id="bp-nav">
+          <div class="bp-logo-pill">
+            <span class="bp-logo-dot"></span>
+            <span>ZoneSynapse</span>
+          </div>
+          <div class="bp-nav-links">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Step 2 + 3: Hero Copy & Orbital Core -->
+        <div class="bp-hero-row">
+          <div class="bp-block bp-copy-lines" id="bp-hero">
+            <div class="bp-badge-line"></div>
+            <div class="bp-h1-line"></div>
+            <div class="bp-h1-line grad"></div>
+            <div class="bp-h1-line w75"></div>
+            <div class="bp-sub-line"></div>
+            <div class="bp-cta-row">
+              <div class="bp-btn-a"></div>
+              <div class="bp-btn-b"></div>
+            </div>
+          </div>
+
+          <div class="bp-block bp-orb-box" id="bp-core">
+            <div class="bp-orb-core"></div>
+            <span class="bp-sat s1"></span>
+            <span class="bp-sat s2"></span>
+            <span class="bp-sat s3"></span>
+            <span class="bp-sat s4"></span>
+          </div>
+        </div>
+
+        <!-- Step 4: Automation & SEO Modules -->
+        <div class="bp-block bp-metrics-row" id="bp-metrics">
+          <div class="bp-metric-box">AI Agents ✓</div>
+          <div class="bp-metric-box">Automation ✓</div>
+          <div class="bp-metric-box">SEO Schema ✓</div>
+          <div class="bp-metric-box">100% Ready ✓</div>
+        </div>
+      </div>
+
+      <!-- Builder Robot Character (Zyn in Action!) -->
+      <div class="intro-robot-wrap">
+        <svg class="intro-robot-svg" id="intro-robot-svg" viewBox="0 0 140 156" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ibShell" x1="36" y1="26" x2="104" y2="114" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="55%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+            <linearGradient id="ibVisor" x1="42" y1="36" x2="98" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0a1228"/>
+              <stop offset="100%" stop-color="#050814"/>
+            </linearGradient>
+            <linearGradient id="ibAccent" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22e6ff"/>
+              <stop offset="52%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+            <radialGradient id="ibGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#22e6ff" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#22e6ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse class="zyn-hover-shadow" cx="72" cy="142" rx="30" ry="7" fill="#22e6ff" opacity="0.35"/>
+
+          <g class="zyn-body-float">
+            <path class="zyn-thruster" d="M56 114 L72 136 L88 114 Z" fill="url(#ibGlow)"/>
+
+            <!-- Left Arm aiming Constructor Wand toward the Blueprint! -->
+            <g>
+              <rect x="14" y="74" width="32" height="12" rx="6" transform="rotate(-10 38 80)" fill="url(#ibShell)" stroke="#cbd5e1" stroke-width="1"/>
+              <circle cx="14" cy="83" r="6.5" fill="url(#ibAccent)"/>
+              <circle cx="14" cy="83" r="12" fill="url(#ibGlow)"/>
+            </g>
+
+            <!-- Right Arm cheering / orchestrating -->
+            <g class="zyn-arm-wave" style="transform-origin: 98px 80px;">
+              <rect x="96" y="64" width="13" height="26" rx="6.5" transform="rotate(24 102 82)" fill="url(#ibShell)" stroke="#cbd5e1" stroke-width="1"/>
+              <circle cx="110" cy="64" r="6" fill="url(#ibAccent)"/>
+            </g>
+
+            <!-- Torso -->
+            <rect x="46" y="74" width="52" height="38" rx="17" fill="url(#ibShell)" stroke="#cbd5e1" stroke-width="1.2"/>
+            <circle cx="72" cy="93" r="10" fill="#0b1120" stroke="url(#ibAccent)" stroke-width="2.2"/>
+            <path d="M67 89.5 H77 L68 96.5 H78" stroke="#22e6ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <ellipse cx="59" cy="113" rx="8.5" ry="4" fill="#1e293b"/>
+            <ellipse cx="85" cy="113" rx="8.5" ry="4" fill="#1e293b"/>
+
+            <!-- Antenna -->
+            <g class="zyn-antenna" style="transform-origin: 72px 30px;">
+              <line x1="72" y1="30" x2="72" y2="14" stroke="#94a3b8" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="72" cy="12" r="11" fill="url(#ibGlow)"/>
+              <circle cx="72" cy="12" r="5.5" fill="url(#ibAccent)"/>
+            </g>
+
+            <rect x="33" y="45" width="7" height="17" rx="3.5" fill="url(#ibAccent)"/>
+            <rect x="104" y="45" width="7" height="17" rx="3.5" fill="url(#ibAccent)"/>
+
+            <!-- Head -->
+            <rect x="38" y="29" width="68" height="47" rx="22" fill="url(#ibShell)" stroke="#e2e8f0" stroke-width="1.2"/>
+            <rect x="45" y="36" width="54" height="31" rx="13" fill="url(#ibVisor)" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M51 41 Q61 38 72 39" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Focused Builder Eyes -->
+            <g class="zyn-eye-group" style="transform-origin: 72px 51px;">
+              <rect x="53" y="45" width="10" height="12" rx="5" fill="#22e6ff"/>
+              <circle cx="56.5" cy="48.5" r="2" fill="#ffffff"/>
+              <rect x="79" y="45" width="10" height="12" rx="5" fill="#e879f9"/>
+              <circle cx="82.5" cy="48.5" r="2" fill="#ffffff"/>
+            </g>
+            <path d="M66 59 Q72 63 78 59" stroke="url(#ibAccent)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+        <div class="intro-robot-badge"><i class="bi bi-stars me-1"></i>Zyn • Autonomous Builder</div>
+      </div>
+    </div>
+
+    <!-- Verification -> Testing -> Access Granted Animation Strip -->
+    <div class="intro-verify-hud" aria-hidden="true">
+      <div class="vhud-step active" id="vhud-verify">
+        <i class="bi bi-arrow-repeat"></i>
+        <span>Verifying Visitor</span>
+      </div>
+      <div class="vhud-link" id="vhud-link-1"></div>
+      <div class="vhud-step" id="vhud-test">
+        <i class="bi bi-shield"></i>
+        <span>Testing System</span>
+      </div>
+      <div class="vhud-link" id="vhud-link-2"></div>
+      <div class="vhud-step" id="vhud-grant">
+        <i class="bi bi-lock"></i>
+        <span>Access Pending</span>
+      </div>
+    </div>
+
+    <div class="intro-progress-box">
+      <div class="intro-status-row">
+        <span id="intro-status-text"><i class="bi bi-cpu me-2 text-info"></i>[01/04] Designing responsive layout &amp; navigation…</span>
+        <span class="intro-pct" id="intro-pct">0%</span>
+      </div>
+      <div class="intro-bar-track">
+        <div class="intro-bar-fill" id="intro-bar-fill"></div>
+      </div>
+    </div>
+    </div><!-- /.intro-builder-phase -->
+  </div>
+
+  <!-- Top Neon Scroll Progress Beam -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Global Neural Network Canvas & Ambient Glow -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-magenta"></div>
+    <div class="ambient-orb orb-violet"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="horizon-2080" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Futuristic Spatial Visor HUD Corners -->
+  <div class="hud-frame-2080" aria-hidden="true">
+    <span class="hud-corner tl"></span>
+    <span class="hud-corner tr"></span>
+    <span class="hud-corner bl"></span>
+    <span class="hud-corner br"></span>
+    <div class="hud-telemetry-bl">
+      <span class="pulse-node"></span>
+      <span>NEURAL UNIVERSE</span>
+      <span>•</span>
+      <span>SYNC 99.98%</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header" class="zs-header">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+      <a href="#hero" class="brand-link" aria-label="ZoneSynapse Home">
+        <span class="brand-logo-wrap">
+          <img src="assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse AI Solutions Logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Zone<span class="brand-synapse">Synapse</span></span>
+          <span class="brand-tagline">Ideas • Code • Impact</span>
+        </span>
+      </a>
+
+      <nav class="zs-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="active">Home</a>
+        <a href="#agents">AI Agents</a>
+        <a href="#services">Services</a>
+        <a href="#products">Work</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="sound-switch" id="sound-switch" aria-label="Toggle Neural Sound Effects" title="Toggle Neural Audio Synth">
+          <i class="bi bi-volume-mute-fill" id="sound-icon"></i>
+        </button>
+        <button type="button" class="theme-switch" id="theme-switch" aria-label="Switch color theme (Auto, Light, Dark)" title="Theme: Auto (Time + Device)">
+          <i class="bi bi-circle-half" id="theme-icon"></i>
+          <span id="theme-label">Auto</span>
+        </button>
+        <button type="button" class="cmdk-trigger" id="cmdk-trigger" aria-label="Open quick command palette">
+          <i class="bi bi-search"></i>
+          <span>Quick Jump</span>
+          <kbd class="cmdk-kbd">⌘K</kbd>
+        </button>
+        <a href="#contact" class="btn-zs-primary btn-zs-sm nav-cta-desktop">
+          Start a Project <i class="bi bi-arrow-up-right"></i>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="main">
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#hero">Home <i class="bi bi-chevron-right"></i></a>
+    <a href="#agents">AI Agents <i class="bi bi-chevron-right"></i></a>
+    <a href="#services">Services <i class="bi bi-chevron-right"></i></a>
+    <a href="#products">Our Work <i class="bi bi-chevron-right"></i></a>
+    <a href="#about">About <i class="bi bi-chevron-right"></i></a>
+    <a href="#pricing">Pricing <i class="bi bi-chevron-right"></i></a>
+    <a href="#faq">FAQ <i class="bi bi-chevron-right"></i></a>
+    <a href="#contact">Contact <i class="bi bi-chevron-right"></i></a>
+    <button type="button" class="theme-switch w-100 justify-content-center mt-1" id="theme-switch-mobile">
+      <i class="bi bi-circle-half"></i>
+      <span>Theme: <span id="theme-label-mobile">Auto</span></span>
+    </button>
+    <a href="#contact" class="btn-zs-primary w-100 mt-2 justify-content-center">Start a Project <i class="bi bi-arrow-up-right"></i></a>
+  </nav>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-      <div class="hero-background">
-        <div class="hero-overlay"></div>
-      </div>
+  <main id="main-content">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row justify-content-center text-center">
-          <div class="col-lg-10">
-            <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-              <h1>Transform Your Business with AI-Powered Digital Solutions</h1>
-              <p>Affordable web development, AI integration, and digital transformation services tailored for schools, shops, healthcare providers, and educational institutions in our community.</p>
-
-              <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
-                <a href="#about" class="btn btn-primary">Start Your Journey</a>
-                <!-- <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn btn-outline glightbox">
-                  <i class="bi bi-play-circle"></i>
-                  Watch Demo
-                </a> -->
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="hero-image-container" data-aos="zoom-in" data-aos-delay="400">
-              <div class="hero-image">
-                <img src="assets/img/about/about-15.webp" alt="Business Innovation" class="img-fluid">
-                <div class="image-decoration"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-<!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <span class="description-title">About Our Vision</span>
-        <h2>About Our Vision</h2>
-        <p>Transforming businesses through cutting-edge technology solutions and forward-thinking digital strategy</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gx-0 gx-lg-5 gy-5 align-items-center">
-          <div class="col-lg-6" data-aos="zoom-out" data-aos-delay="200">
-            <div class="image-wrapper">
-              <div class="image-box">
-                <img src="assets/img/about/about-square-15.webp" class="img-fluid" alt="Tech Innovation Team" loading="lazy">
-              </div>
-              <div class="experience-box" data-aos="zoom-in" data-aos-delay="300">
-                <div class="text">Startup</div>
-                <div class="years">100%</div>
-                <div class="text">Passionate</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="content">
-              <div class="section-header">
-                <h2>Engineering Digital Transformation</h2>
-              </div>
-
-              <p class="highlight-text">We combine fresh technological expertise with agile methodologies to deliver exceptional digital solutions that drive measurable growth.</p>
-
-              <div class="features-list">
-                <div class="feature-item" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="icon-box">
-                    <i class="bi bi-check2-circle"></i>
-                  </div>
-                  <div class="text">
-                    <h4>Future-Ready Development</h4>
-                    <p>We build scalable digital foundations using the latest technologies, ensuring your business stays ahead in an evolving digital landscape.</p>
-                  </div>
-                </div>
-
-                <div class="feature-item" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="icon-box">
-                    <i class="bi bi-lightbulb"></i>
-                  </div>
-                  <div class="text">
-                    <h4>AI-Powered Solutions</h4>
-                    <p>Integrating intelligent automation and machine learning to optimize operations, enhance customer experiences, and unlock new opportunities.</p>
-                  </div>
-                </div>
-
-                <div class="feature-item" data-aos="zoom-in" data-aos-delay="500">
-                  <div class="icon-box">
-                    <i class="bi bi-graph-up-arrow"></i>
-                  </div>
-                  <div class="text">
-                    <h4>Growth Engineering</h4>
-                    <p>Our data-driven approach transforms digital presence into tangible business results, from increased engagement to revenue growth.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="cta-buttons">
-                <a href="#" class="btn-learn-more">Our Methodology</a>
-                <a href="#" class="btn-get-started">Start Your Project</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Services Section -->
-<section id="services" class="services section">
-
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <span class="description-title">Services</span>
-    <h2>Services</h2>
-    <p>Comprehensive Digital Solutions for Every Business Need</p>
-  </div><!-- End Section Title -->
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-    <div class="services-container">
-      <div class="row g-4">
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-laptop"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">01</span>
-              <h3 class="service-title">Website Development</h3>
-              <p class="service-text">We build high-performance, responsive websites and powerful e-commerce platforms engineered for growth, visibility, and seamless user experience.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-robot"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">02</span>
-              <h3 class="service-title">Chatbot & AI Integration</h3>
-              <p class="service-text">Intelligent automation for enhanced customer engagement. Our solutions include AI-powered chatbots, automated scheduling, and 24/7 multilingual support.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-         
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-graph-up-arrow"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">03</span>
-              <h3 class="service-title">Data Analytics & Business Intelligence</h3>
-              <p class="service-text">Sales trend analysis for retailers, customer behavior insights, inventory management dashboards, and performance tracking systems.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-diagram-3"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">04</span>
-              <h3 class="service-title">Custom ERP Solutions</h3>
-              <p class="service-text">Inventory management systems, student information systems for educational institutions, patient records management for healthcare, and accounting and billing integration.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-palette"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">05</span>
-              <h3 class="service-title">UI/UX Design & Digital Marketing Materials</h3>
-              <p class="service-text">Professional menu cards for restaurants, digital and print banners for promotions, brand identity development, and social media graphics packages.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="600">
-          <div class="service-item">
-            <div class="service-icon">
-              <i class="bi bi-mortarboard"></i>
-            </div>
-            <div class="service-content">
-              <span class="service-number">06</span>
-              <h3 class="service-title">Academic Project Development</h3>
-              <p class="service-text">Final year project guidance and development, research paper implementation, prototype development for startups, and technology mentorship programs.</p>
-              <a href="#" class="service-link">
-                Learn More
-                <i class="bi bi-arrow-right"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta-wrapper mt-5 text-center" data-aos="fade-up" data-aos-delay="100">
-      <div class="row">
-        <div class="col-lg-8 offset-lg-2">
-          <div class="cta-box">
-            <div class="row align-items-center">
-              <div class="col-lg-4">
-                <div class="cta-image" data-aos="zoom-in" data-aos-delay="200">
-                  <img src="assets/img/services/services-8.webp" alt="Services" class="img-fluid rounded-circle">
-                </div>
-              </div>
-              <div class="col-lg-8">
-                <div class="cta-content text-lg-start" data-aos="fade-left" data-aos-delay="300">
-                  <h3>Need a Custom Solution?</h3>
-                  <p>We specialize in creating tailored digital solutions that address your specific business challenges and goals.</p>
-                  <a href="#contact" class="primary-btn">Schedule a Consultation</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-</section><!-- /Services Section -->
-
-<!-- Steps Section -->
-<section id="steps" class="steps section">
-
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <span class="description-title">How We Deliver Excellence</span>
-    <h2>How We Deliver Excellence</h2>
-    <p>Our structured approach ensures we understand your unique needs and deliver solutions that drive real business results</p>
-  </div><!-- End Section Title -->
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-    <div class="steps-5">
-      <div class="process-container">
-
-        <div class="process-item" data-aos="fade-up" data-aos-delay="200">
-          <div class="content">
-            <span class="step-number">01</span>
-            <div class="card-body">
-              <div class="step-icon">
-                <i class="bi bi-pencil-square"></i>
-              </div>
-              <div class="step-content">
-                <h3>Discovery & Consultation</h3>
-                <p>We begin with an in-depth analysis of your business needs, target audience, and objectives to create a tailored strategy that aligns with your goals.</p>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Process Item -->
-
-        <div class="process-item" data-aos="fade-up" data-aos-delay="300">
-          <div class="content">
-            <span class="step-number">02</span>
-            <div class="card-body">
-              <div class="step-icon">
-                <i class="bi bi-gear"></i>
-              </div>
-              <div class="step-content">
-                <h3>Solution Development</h3>
-                <p>Our team designs and builds your custom solution using agile methodologies, ensuring flexibility and incorporating your feedback throughout the process.</p>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Process Item -->
-
-        <div class="process-item" data-aos="fade-up" data-aos-delay="400">
-          <div class="content">
-            <span class="step-number">03</span>
-            <div class="card-body">
-              <div class="step-icon">
-                <i class="bi bi-search"></i>
-              </div>
-              <div class="step-content">
-                <h3>Quality Assurance</h3>
-                <p>We conduct rigorous testing across devices and platforms to ensure flawless performance, security, and user experience before deployment.</p>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Process Item -->
-
-        <div class="process-item" data-aos="fade-up" data-aos-delay="500">
-          <div class="content">
-            <span class="step-number">04</span>
-            <div class="card-body">
-              <div class="step-icon">
-                <i class="bi bi-rocket-takeoff"></i>
-              </div>
-              <div class="step-content">
-                <h3>Deployment & Training</h3>
-                <p>We seamlessly launch your solution and provide comprehensive training to ensure your team can confidently manage and utilize the new system.</p>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Process Item -->
-
-        <div class="process-item" data-aos="fade-up" data-aos-delay="600">
-          <div class="content">
-            <span class="step-number">05</span>
-            <div class="card-body">
-              <div class="step-icon">
-                <i class="bi bi-arrow-repeat"></i>
-              </div>
-              <div class="step-content">
-                <h3>Ongoing Support</h3>
-                <p>We provide continuous maintenance, updates, and technical support to ensure your solution remains effective as your business evolves.</p>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Process Item -->
-
-      </div>
-    </div>
-
-  </div>
-
-</section><!-- /Steps Section -->
-
-    <!-- Testimonials Section -->
-     <!-- Portfolio Section is hidden -->
-    <!--
-    <section id="portfolio" class="portfolio section">
-      ...existing code...
-    </section>
-    -->
-
-    <!-- /Portfolio Section -->
-    <!-- team section -->
-    <!-- Pricing Section -->
-<section id="pricing" class="pricing section">
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <span class="description-title">Transparent Pricing Plans</span>
-    <h2>Transparent Pricing Plans</h2>
-    <p>Affordable solutions designed for local businesses with different needs and budgets</p>
-  </div><!-- End Section Title -->
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-    <div class="row g-4">
-      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-        <div class="pricing-card">
-          <div class="pricing-header">
-            <h3>Starter</h3>
-            <div class="price">
-              <span class="currency">₹</span>
-              <span class="amount">5,999</span>
-              <span class="period">/ project</span>
-            </div>
-            <p class="price-description">Perfect for small businesses & startups</p>
-          </div>
-          <ul class="features-list">
-            <li><i class="bi bi-check-circle-fill"></i> Responsive Business Website (5 pages)</li>
-            <li><i class="bi bi-check-circle-fill"></i> Basic SEO Optimization</li>
-            <li><i class="bi bi-check-circle-fill"></i> Contact Form Integration</li>
-            <li><i class="bi bi-check-circle-fill"></i> Mobile-Friendly Design</li>
-            <li class="disabled"><i class="bi bi-x-circle"></i> E-commerce Functionality</li>
-            <li class="disabled"><i class="bi bi-x-circle"></i> Custom Web Applications</li>
-            <li class="disabled"><i class="bi bi-x-circle"></i> Ongoing Maintenance</li>
-          </ul>
-          <div class="text-center">
-            <a href="#contact" class="btn btn-primary">Get Started</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
-        <div class="pricing-card featured">
-          <div class="popular-badge">Most Popular</div>
-          <div class="pricing-header">
-            <h3>Business</h3>
-            <div class="price">
-              <span class="currency">₹</span>
-              <span class="amount">19,999</span>
-              <span class="period">/ project</span>
-            </div>
-            <p class="price-description">Ideal for growing businesses</p>
-          </div>
-          <ul class="features-list">
-            <li><i class="bi bi-check-circle-fill"></i> Custom Website (Up to 15 pages)</li>
-            <li><i class="bi bi-check-circle-fill"></i> E-commerce Integration</li>
-            <li><i class="bi bi-check-circle-fill"></i> Basic Chatbot Implementation</li>
-            <li><i class="bi bi-check-circle-fill"></i> Advanced SEO Setup</li>
-            <li><i class="bi bi-check-circle-fill"></i> Social Media Integration</li>
-            <li><i class="bi bi-check-circle-fill"></i> 3 Months Technical Support</li>
-            <li class="disabled"><i class="bi bi-x-circle"></i> Custom ERP Solutions</li>
-          </ul>
-          <div class="text-center">
-            <a href="#contact" class="btn btn-primary">Choose Plan</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
-        <div class="pricing-card">
-          <div class="pricing-header">
-            <h3>Enterprise</h3>
-            <div class="price">
-              <span class="currency">₹</span>
-              <span class="amount">39,999</span>
-              <span class="period">/ project</span>
-            </div>
-            <p class="price-description">For established businesses & institutions</p>
-          </div>
-          <ul class="features-list">
-            <li><i class="bi bi-check-circle-fill"></i> Complete Custom Web Application</li>
-            <li><i class="bi bi-check-circle-fill"></i> Advanced AI Chatbot Integration</li>
-            <li><i class="bi bi-check-circle-fill"></i> Custom ERP/CRM Development</li>
-            <li><i class="bi bi-check-circle-fill"></i> Data Analytics Dashboard</li>
-            <li><i class="bi bi-check-circle-fill"></i> Multi-user Management System</li>
-            <li><i class="bi bi-check-circle-fill"></i> 6 Months Technical Support</li>
-            <li><i class="bi bi-check-circle-fill"></i> Priority Response Time</li>
-          </ul>
-          <div class="text-center">
-            <a href="#contact" class="btn btn-primary">Contact Us</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Custom Project Note -->
-    <div class="row mt-5" data-aos="fade-up" data-aos-delay="500">
-      <div class="col-lg-8 mx-auto text-center">
-        <div class="custom-project-note">
-          <h4>Need a Custom Solution?</h4>
-          <p>We offer tailored packages for academic projects, mobile applications, and specialized business systems. 
-            <a href="#contact">Contact us</a> for a personalized quote based on your specific requirements.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section><!-- /Pricing Section -->
-    <!-- Faq Section -->
-    <section id="faq" class="faq section">
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <div class="faq-wrapper">
-          <div class="faq-item faq-active">
-            <div class="faq-header">
-              <div class="faq-icon">
-                <i class="bi bi-question-circle"></i>
-              </div>
-              <h4>What services do you provide?</h4>
-              <div class="faq-toggle">
-                <i class="bi bi-plus"></i>
-                <i class="bi bi-dash"></i>
-              </div>
-            </div>
-            <div class="faq-content">
-              <div class="content-inner">
-                <p>We specialize in AI-driven solutions, including web development, chatbot integration, machine learning, data analytics, and UI/UX design. Our mission is to help businesses grow through cutting-edge technology tailored to your needs.</p>
-              </div>
-            </div>
-          </div><!-- End FAQ Item -->
-
-          <div class="faq-item">
-            <div class="faq-header">
-              <div class="faq-icon">
-                <i class="bi bi-question-circle"></i>
-              </div>
-              <h4>How does AI help in business solutions?</h4>
-              <div class="faq-toggle">
-                <i class="bi bi-plus"></i>
-                <i class="bi bi-dash"></i>
-              </div>
-            </div>
-            <div class="faq-content">
-              <div class="content-inner">
-                <p>AI helps businesses automate processes, improve decision-making with data-driven insights, and enhance user experiences. Whether it's improving operational efficiency or providing personalized customer interactions, our AI solutions are designed to take your business to the next level.</p>
-              </div>
-            </div>
-          </div><!-- End FAQ Item -->
-
-          <div class="faq-item">
-            <div class="faq-header">
-              <div class="faq-icon">
-                <i class="bi bi-question-circle"></i>
-              </div>
-              <h4>How long does it take to build an AI-powered website?</h4>
-              <div class="faq-toggle">
-                <i class="bi bi-plus"></i>
-                <i class="bi bi-dash"></i>
-              </div>
-            </div>
-            <div class="faq-content">
-              <div class="content-inner">
-                <p>The timeline depends on the complexity of the project. Typically, for a simple AI-powered website, it may take around 2–4 weeks. More advanced solutions, such as machine learning integrations, can take longer, with regular updates throughout the process.</p>
-              </div>
-            </div>
-          </div><!-- End FAQ Item -->
-
-          <div class="faq-item">
-            <div class="faq-header">
-              <div class="faq-icon">
-                <i class="bi bi-question-circle"></i>
-              </div>
-              <h4>Is your team skilled in developing AI and machine learning solutions?</h4>
-              <div class="faq-toggle">
-                <i class="bi bi-plus"></i>
-                <i class="bi bi-dash"></i>
-              </div>
-            </div>
-            <div class="faq-content">
-              <div class="content-inner">
-                <p>Absolutely! Our team consists of experienced AI engineers, data scientists, and web developers who specialize in machine learning and deep learning technologies. We’ve worked with multiple industries to develop AI solutions that deliver real results.</p>
-              </div>
-            </div>
-          </div><!-- End FAQ Item -->
-
-          <div class="faq-item">
-            <div class="faq-header">
-              <div class="faq-icon">
-                <i class="bi bi-question-circle"></i>
-              </div>
-              <h4>How do you ensure data security in AI solutions?</h4>
-              <div class="faq-toggle">
-                <i class="bi bi-plus"></i>
-                <i class="bi bi-dash"></i>
-              </div>
-            </div>
-            <div class="faq-content">
-              <div class="content-inner">
-                <p>We prioritize data security and privacy. All AI solutions are built with robust encryption and comply with GDPR standards. Your data is secure with us, and we ensure that all AI models are trained with secure, anonymized data.</p>
-              </div>
-            </div>
-          </div><!-- End FAQ Item -->
-
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- /Faq Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <span class="description-title">Contact</span>
-        <h2>Contact</h2>
-        <p>Emphasize free consultations and personalized quotes based on specific business needs.</p>
-      </div><!-- End Section Title -->
-
+    <!-- ==================== HERO SECTION (All-in-One AI & Multi-Agent Core) ==================== -->
+    <section id="hero" class="zs-hero">
       <div class="container">
-        <div class="contact-wrapper">
-          <div class="contact-info-panel">
-            <div class="contact-info-header">
-              <h3>Contact Information</h3>
-              <p>Dignissimos deleniti accusamus rerum voluptate. Dignissimos rerum sit maiores reiciendis voluptate inventore ut.</p>
-            </div>
-
-            <div class="contact-info-cards">
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-pin-map-fill"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Our Location</h4>
-                  <p>Kurinjipadi, cuddalore, 607-302</p>
-                </div>
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="reveal visible">
+              <div class="hero-badge">
+                <span class="hero-badge-pill">APPLIED AI</span>
+                <span>Intelligent Systems Engineered for Quiet Scale</span>
               </div>
 
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-envelope-open"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Email Us</h4>
-                  <p>info@example.com</p>
-                </div>
+              <h1 class="hero-title">
+                Software That Thinks.<br>
+                <span class="gradient-text typed-wrap"><span id="typed-target">Neural Automation</span><span class="typed-cursor" aria-hidden="true"></span></span><br>
+                Built to Compound.
+              </h1>
+
+              <p class="hero-desc">
+                We partner with ambitious founders, institutions, and enterprises to turn complex operational friction into <strong>calm, automated software</strong> — spanning applied AI agents, high-velocity web platforms, custom ERPs, decision intelligence, and resilient offline-first systems.
+              </p>
+
+              <div class="hero-cap-pills">
+                <span class="cap-pill"><i class="bi bi-robot"></i> AI Agents</span>
+                <span class="cap-pill"><i class="bi bi-lightning-charge"></i> Automation</span>
+                <span class="cap-pill"><i class="bi bi-globe2"></i> Web Platforms</span>
+                <span class="cap-pill"><i class="bi bi-diagram-3"></i> Custom ERPs</span>
+                <span class="cap-pill"><i class="bi bi-bar-chart-line"></i> Data Intelligence</span>
+                <span class="cap-pill"><i class="bi bi-layers"></i> Full-Stack Systems</span>
               </div>
 
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-telephone-fill"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Call Us</h4>
-                  <p>+91 8680820922</p>
-                </div>
+              <div class="hero-cta-group">
+                <a href="#agents" class="btn-zs-primary">
+                  Explore Intelligence <i class="bi bi-cpu"></i>
+                </a>
+                <a href="#contact" class="btn-zs-ghost">
+                  Start a Conversation <i class="bi bi-arrow-right"></i>
+                </a>
               </div>
 
-              <div class="info-card">
-                <div class="icon-container">
-                  <i class="bi bi-clock-history"></i>
-                </div>
-                <div class="card-content">
-                  <h4>Working Hours</h4>
-                  <p>Monday-Saturday: 9AM - 6PM</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="social-links-panel">
-              <h5>Follow Us</h5>
-              <div class="social-icons">
-                <a href="#"><i class="bi bi-facebook"></i></a>
-                <a href="#"><i class="bi bi-twitter-x"></i></a>
-                <a href="#"><i class="bi bi-instagram"></i></a>
-                <a href="#"><i class="bi bi-linkedin"></i></a>
-                <a href="#"><i class="bi bi-youtube"></i></a>
+              <div class="hero-trust-strip">
+                <span class="hero-trust-item"><i class="bi bi-stars"></i> First-Principles Design</span>
+                <span class="hero-trust-item"><i class="bi bi-shield-check"></i> Resilient Architecture</span>
+                <span class="hero-trust-item"><i class="bi bi-globe-asia-australia"></i> Built in India, Ready Globally</span>
               </div>
             </div>
           </div>
 
-<div class="contact-form-panel">
-    <div class="map-container">
-  <iframe src="https://www.google.com/maps?q=11.570850,79.606145&z=15&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
+          <div class="col-lg-6">
+            <div class="agent-stage reveal delay-2 visible">
+              <div class="agent-constellation" aria-label="ZoneSynapse Central AI Orchestrator connected to 6 specialist sub-agents">
+                <!-- Animated SVG Neural Pathways with Flowing Data Packets -->
+                <svg class="agent-svg-links" viewBox="0 0 480 410" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <!-- Base dashed links -->
+                  <path class="agent-link-base" d="M240,205 Q240,120 240,42"/>
+                  <path class="agent-link-base" d="M240,205 Q340,160 415,112"/>
+                  <path class="agent-link-base" d="M240,205 Q340,250 415,298"/>
+                  <path class="agent-link-base" d="M240,205 Q240,295 240,368"/>
+                  <path class="agent-link-base" d="M240,205 Q140,250 65,298"/>
+                  <path class="agent-link-base" d="M240,205 Q140,160 65,112"/>
+                  <!-- Traveling glowing synaptic packets -->
+                  <path class="agent-link-pulse p1" d="M240,205 Q240,120 240,42"/>
+                  <path class="agent-link-pulse p2" d="M240,205 Q340,160 415,112"/>
+                  <path class="agent-link-pulse p3" d="M240,205 Q340,250 415,298"/>
+                  <path class="agent-link-pulse p4" d="M240,205 Q240,295 240,368"/>
+                  <path class="agent-link-pulse p5" d="M240,205 Q140,250 65,298"/>
+                  <path class="agent-link-pulse p6" d="M240,205 Q140,160 65,112"/>
+                </svg>
 
-    <div class="form-container">
-        <h3>Send Us a Message</h3>
-        <p>We'd love to hear from you! Please fill in the details below, and we'll get back to you soon.</p>
+                <!-- Central Unobstructed ZoneSynapse Core Logo -->
+                <div class="agent-core-center">
+                  <div class="core-glow"></div>
+                  <div class="core-ring-outer"></div>
+                  <div class="core-ring-inner"></div>
+                  <div class="core-logo-clean">
+                    <img src="assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse AI Core — Ideas • Code • Impact" width="162" height="162">
+                    <div class="holo-scan" aria-hidden="true"></div>
+                  </div>
+                </div>
 
-        <!-- Responsive Google Form Embed -->
-        <div class="google-form-responsive">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdZz0O7o1XbeJYcfS5_UrS5NANLdt5hVcUrnGxPzz_2eEarjA/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0" allowfullscreen>Loading…</iframe>
+                <!-- 6 Specialist Sub-Agent Satellite Nodes (Zero overlap over logo!) -->
+                <div class="sub-agent-node node-pos-1">
+                  <span class="sa-icon sa-cyan"><i class="bi bi-robot"></i></span>
+                  <span class="sa-label">AI Bot Agent</span>
+                  <span class="sa-status"></span>
+                </div>
+                <div class="sub-agent-node node-pos-2">
+                  <span class="sa-icon sa-violet"><i class="bi bi-lightning-charge"></i></span>
+                  <span class="sa-label">Auto Agent</span>
+                  <span class="sa-status"></span>
+                </div>
+                <div class="sub-agent-node node-pos-3">
+                  <span class="sa-icon sa-pink"><i class="bi bi-diagram-3"></i></span>
+                  <span class="sa-label">ERP Agent</span>
+                  <span class="sa-status"></span>
+                </div>
+                <div class="sub-agent-node node-pos-4">
+                  <span class="sa-icon sa-blue"><i class="bi bi-globe2"></i></span>
+                  <span class="sa-label">Web &amp; SEO</span>
+                  <span class="sa-status"></span>
+                </div>
+                <div class="sub-agent-node node-pos-5">
+                  <span class="sa-icon sa-emerald"><i class="bi bi-bar-chart-line"></i></span>
+                  <span class="sa-label">Data Agent</span>
+                  <span class="sa-status"></span>
+                </div>
+                <div class="sub-agent-node node-pos-6">
+                  <span class="sa-icon sa-pink"><i class="bi bi-shield-lock"></i></span>
+                  <span class="sa-label">Core Systems</span>
+                  <span class="sa-status"></span>
+                </div>
+              </div>
+
+              <!-- Live Multi-Agent Orchestration Terminal -->
+              <div class="agent-terminal" aria-live="polite">
+                <div class="terminal-top">
+                  <span class="terminal-dots"><span></span><span></span><span></span></span>
+                  <span>synapse-orchestrator.live</span>
+                  <span class="terminal-live"><i class="bi bi-circle-fill"></i> ACTIVE</span>
+                </div>
+                <div class="terminal-body" id="hero-terminal">
+                  <div class="term-line"><span class="term-prompt">›</span><span class="term-agent">[Orchestrator]</span><span>Routing request to specialist sub-agents…</span></div>
+                  <div class="term-line"><span class="term-prompt">›</span><span class="term-ok">✓</span><span id="term-live-msg">AI Bot + Auto Agent executing workflow (14ms)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Compact Impact Metrics Band -->
+        <div class="stats-band mt-4 reveal delay-3">
+          <div class="stats-grid">
+            <div class="spotlight-card stat-card">
+              <div class="stat-value"><span class="counter" data-target="6">0</span>+</div>
+              <p class="stat-label">Specialist AI &amp; Tech Domains</p>
+            </div>
+            <div class="spotlight-card stat-card">
+              <div class="stat-value"><span class="counter" data-target="100">0</span>%</div>
+              <p class="stat-label">Automation-First Architecture</p>
+            </div>
+            <div class="spotlight-card stat-card">
+              <div class="stat-value">360°</div>
+              <p class="stat-label">Cloud, Web, ERP &amp; Offline Systems</p>
+            </div>
+            <div class="spotlight-card stat-card">
+              <div class="stat-value">24/7</div>
+              <p class="stat-label">AI Bot &amp; Cloud Readiness</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INFINITE TECH MARQUEE ==================== -->
+    <div class="marquee-band" aria-label="Core capabilities ticker">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="bi bi-robot"></i> Autonomous AI Agents</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-lightning-charge"></i> Workflow Automation</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-diagram-3"></i> Institutional ERP &amp; OBE</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-hdd-network"></i> Offline-First Operations</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-code-slash"></i> Full-Stack Web &amp; Commerce</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-bar-chart-line"></i> Decision Intelligence</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-search"></i> Search Architecture &amp; SEO</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-palette2"></i> Product Design Systems</span><span class="marquee-sep"></span>
+        <!-- Duplicate set for seamless infinite loop -->
+        <span class="marquee-item"><i class="bi bi-robot"></i> Autonomous AI Agents</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-lightning-charge"></i> Workflow Automation</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-diagram-3"></i> Institutional ERP &amp; OBE</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-hdd-network"></i> Offline-First Operations</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-code-slash"></i> Full-Stack Web &amp; Commerce</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-bar-chart-line"></i> Decision Intelligence</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-search"></i> Search Architecture &amp; SEO</span><span class="marquee-sep"></span>
+        <span class="marquee-item"><i class="bi bi-palette2"></i> Product Design Systems</span><span class="marquee-sep"></span>
+      </div>
     </div>
-</div>
-<!-- /Contact Section -->
+
+    <!-- ==================== INTERACTIVE MULTI-AGENT WORKFLOW SIMULATOR ==================== -->
+    <section id="agents" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Multi-Agent Architecture</div>
+          <h2 class="section-title-lg">Watch Our <span class="gradient-text">AI Sub-Agents</span> Orchestrate</h2>
+          <p class="section-subtitle">Click any solution mode below to see how our automated engineering pipeline connects requirements, specialist agents, QA checks, and real-time deployment.</p>
+        </div>
+
+        <div class="agent-sim-tabs reveal delay-1" role="tablist" aria-label="AI workflow modes">
+          <button type="button" class="sim-tab active" data-mode="automation" role="tab" aria-selected="true"><i class="bi bi-robot"></i> AI Automation</button>
+          <button type="button" class="sim-tab" data-mode="web" role="tab" aria-selected="false"><i class="bi bi-globe2"></i> Web &amp; SEO</button>
+          <button type="button" class="sim-tab" data-mode="erp" role="tab" aria-selected="false"><i class="bi bi-diagram-3"></i> Custom ERP</button>
+          <button type="button" class="sim-tab" data-mode="desktop" role="tab" aria-selected="false"><i class="bi bi-hdd-network"></i> Offline Systems</button>
+        </div>
+
+        <div class="spotlight-card sim-board beam-card reveal delay-2">
+          <div class="sim-pipeline" id="sim-pipeline">
+            <div class="sim-node firing" data-step="0">
+              <div class="sim-node-step"><span>01 / INPUT</span><i class="bi bi-terminal"></i></div>
+              <h4 id="sim-n1-title">Client Workflow</h4>
+              <p id="sim-n1-desc">Inquiries, messages, forms &amp; repetitive tasks captured automatically.</p>
+            </div>
+            <div class="sim-connector" aria-hidden="true"></div>
+            <div class="sim-node" data-step="1">
+              <div class="sim-node-step"><span>02 / CORE</span><i class="bi bi-cpu"></i></div>
+              <h4 id="sim-n2-title">AI Orchestrator</h4>
+              <p id="sim-n2-desc">Classifies intent, applies business rules &amp; delegates to sub-agents.</p>
+            </div>
+            <div class="sim-connector" aria-hidden="true"></div>
+            <div class="sim-node" data-step="2">
+              <div class="sim-node-step"><span>03 / AGENTS</span><i class="bi bi-boxes"></i></div>
+              <h4 id="sim-n3-title">Bot + Sheet Sync</h4>
+              <p id="sim-n3-desc">Sends instant AI replies, logs rows, triggers alerts &amp; updates CRM.</p>
+            </div>
+            <div class="sim-connector" aria-hidden="true"></div>
+            <div class="sim-node" data-step="3">
+              <div class="sim-node-step"><span>04 / IMPACT</span><i class="bi bi-check2-circle"></i></div>
+              <h4 id="sim-n4-title">24/7 Live System</h4>
+              <p id="sim-n4-desc">Zero manual follow-ups with accurate analytics &amp; instant reporting.</p>
+            </div>
+          </div>
+
+          <div class="sim-log-strip">
+            <span class="sim-log-text" id="sim-log-text"><span class="term-prompt">›</span> Active Pipeline: <strong>AI Bot + Workflow Automation</strong> → Latency &lt; 25ms</span>
+            <span class="sim-log-metrics">
+              <span id="sim-metric-1"><i class="bi bi-check-circle me-1"></i>99.9% Automated</span>
+              <span id="sim-metric-2"><i class="bi bi-lightning-charge me-1"></i>Zero Manual Lag</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PRODUCTS SHOWCASE ==================== -->
+    <section id="products" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Shipped &amp; Active Products</div>
+          <h2 class="section-title-lg">Real Software. <span class="gradient-text">Real Impact.</span></h2>
+          <p class="section-subtitle">Software earns trust in production — not on slide decks. Here is a cross-section of platforms we have architected for commerce, higher education, and retail operations.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Product 1: Refurb360 -->
+          <div class="col-lg-4 col-md-6 reveal delay-1">
+            <article class="spotlight-card product-card">
+              <div class="product-mockup">
+                <div class="mock-bar">
+                  <span class="mock-dot r"></span>
+                  <span class="mock-dot y"></span>
+                  <span class="mock-dot g"></span>
+                  <span class="mock-url"><i class="bi bi-lock-fill text-success me-1"></i> refurb360.in</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-hero-box">
+                    <div class="mock-kicker">Live Business Platform</div>
+                    <div class="mock-headline">Refurb360 Digital Storefront</div>
+                    <div class="mock-sub">High-speed SEO-ready web experience engineered for brand trust &amp; lead conversion.</div>
+                  </div>
+                  <div class="mock-pills">
+                    <div class="mock-mini"><strong>SEO</strong><span>Indexed</span></div>
+                    <div class="mock-mini"><strong>Fast</strong><span>Mobile UI</span></div>
+                    <div class="mock-mini"><strong>Auto</strong><span>Lead Flow</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-body">
+                <div class="product-status-row">
+                  <span class="status-badge status-live"><span class="status-dot"></span> Live in Production</span>
+                  <span class="product-type">01 / WEB</span>
+                </div>
+                <h3 class="product-title">Refurb360 Website</h3>
+                <p class="product-desc">Designed and delivered a modern, responsive, search-engine-optimized digital platform for Refurb360 with clean architecture, sharp visual hierarchy, and streamlined customer discovery.</p>
+                <div class="product-tags">
+                  <span class="tag-chip">Web Platform</span>
+                  <span class="tag-chip">Responsive UI</span>
+                  <span class="tag-chip">Technical SEO</span>
+                  <span class="tag-chip">Automation</span>
+                </div>
+                <div class="product-footer">
+                  <a href="https://refurb360.in" target="_blank" rel="noopener noreferrer" class="product-link">
+                    Visit refurb360.in <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Product 2: OutcomeX — Automated OBE & Academic ERP -->
+          <div class="col-lg-4 col-md-6 reveal delay-2">
+            <article class="spotlight-card product-card">
+              <div class="product-mockup mockup-erp">
+                <div class="mock-bar">
+                  <span class="mock-dot r"></span>
+                  <span class="mock-dot y"></span>
+                  <span class="mock-dot g"></span>
+                  <span class="mock-url"><i class="bi bi-lock-fill text-info me-1"></i> OutcomeX • Cloud OBE Platform</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-hero-box">
+                    <div class="mock-kicker">EdTech ERP • Automated OBE Engine</div>
+                    <div class="mock-headline">CO / PO Attainment Matrix</div>
+                    <div class="mock-sub">Automated academic calculations, faculty workflows &amp; instant report generation.</div>
+                  </div>
+                  <div class="mock-bars">
+                    <div class="mock-bar-row">
+                      <span class="mock-bar-label">CO-PO 1</span>
+                      <div class="mock-bar-track"><div class="mock-bar-fill b1"></div></div>
+                      <span>92%</span>
+                    </div>
+                    <div class="mock-bar-row">
+                      <span class="mock-bar-label">CO-PO 2</span>
+                      <div class="mock-bar-track"><div class="mock-bar-fill b2"></div></div>
+                      <span>78%</span>
+                    </div>
+                    <div class="mock-bar-row">
+                      <span class="mock-bar-label">CO-PO 3</span>
+                      <div class="mock-bar-track"><div class="mock-bar-fill b3"></div></div>
+                      <span>85%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-body">
+                <div class="product-status-row">
+                  <span class="status-badge status-dev"><span class="status-dot"></span> Active Development</span>
+                  <span class="product-type">02 / ERP</span>
+                </div>
+                <h3 class="product-title">OutcomeX</h3>
+                <p class="product-desc">An intelligent Outcome-Based Education (OBE) ERP engineered for modern higher-education institutions — automating CO/PO mapping, assessment processing, attainment analytics, and accreditation-ready reporting on the cloud.</p>
+                <div class="product-tags">
+                  <span class="tag-chip">OutcomeX</span>
+                  <span class="tag-chip">OBE Automation</span>
+                  <span class="tag-chip">Analytics</span>
+                  <span class="tag-chip">Cloud ERP</span>
+                </div>
+                <div class="product-footer">
+                  <a href="https://zonesynapse-ckcet-obe.pages.dev" target="_blank" rel="noopener noreferrer" class="product-link">
+                    Preview OutcomeX <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Product 3: Retail Billing & Inventory Automation Suite -->
+          <div class="col-lg-4 col-md-6 reveal delay-3">
+            <article class="spotlight-card product-card">
+              <div class="product-mockup mockup-exe">
+                <div class="mock-bar">
+                  <span class="mock-dot r"></span>
+                  <span class="mock-dot y"></span>
+                  <span class="mock-dot g"></span>
+                  <span class="mock-url"><i class="bi bi-cpu me-1 text-info"></i> Tiles Retail Operations Suite</span>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-hero-box">
+                    <div class="mock-kicker">Offline-First Retail Architecture</div>
+                    <div class="mock-headline">Automated Billing &amp; Stock Engine</div>
+                    <div class="mock-sub">Deterministic sq-ft / box math, instant tax invoicing &amp; live inventory ledgers.</div>
+                  </div>
+                  <div class="mock-invoice">
+                    <div class="mock-inv-row"><span>Vitrified 2×2 ft • 45 Boxes</span><span>Auto Stock ✓</span></div>
+                    <div class="mock-inv-row"><span>Tax / GST Auto-Compute</span><span>Instant PDF ✓</span></div>
+                    <div class="mock-inv-row total"><span>Runtime: Complete Offline</span><span>Zero Downtime</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-body">
+                <div class="product-status-row">
+                  <span class="status-badge status-desktop"><span class="status-dot"></span> Delivered System</span>
+                  <span class="product-type">03 / RETAIL</span>
+                </div>
+                <h3 class="product-title">Tiles Retail Billing Suite</h3>
+                <p class="product-desc">A complete offline-first billing and inventory management suite crafted for high-volume tiles retail — automating unit conversions, GST invoices, stock reconciliation, and daily ledgers with zero internet dependency.</p>
+                <div class="product-tags">
+                  <span class="tag-chip">Offline-First</span>
+                  <span class="tag-chip">GST Automation</span>
+                  <span class="tag-chip">Inventory Engine</span>
+                  <span class="tag-chip">Desktop Suite</span>
+                </div>
+                <div class="product-footer">
+                  <a href="#contact" class="product-link">
+                    Discuss a Custom Suite <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT / VISION BENTO ==================== -->
+    <section id="about" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> About Our Vision</div>
+          <h2 class="section-title-lg">Engineering <span class="gradient-text">Digital Transformation</span></h2>
+          <p class="section-subtitle">We pair modern software craftsmanship with automation-first AI engineering — turning bold ideas into clean, reliable code that delivers measurable business impact.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6 reveal delay-1">
+            <div class="spotlight-card bento-card bento-brand-panel">
+              <div>
+                <div class="brand-mantra">Ideas • Code • Impact</div>
+                <h3 class="bento-lead">Built from Deep Engineering Craft — Quiet, Durable, Unmistakably Useful.</h3>
+                <p class="bento-copy">
+                  Great technology disappears into the work it improves. Founded in Kurinjipadi, Cuddalore, ZoneSynapse designs resilient software for enterprises, educational institutions, commerce brands, and healthcare providers. We believe innovation should never require complexity or bloated budgets — it should automate the tedious, sharpen human decisions, and stand the test of daily production.
+                </p>
+              </div>
+              <div class="d-flex flex-wrap gap-3">
+                <a href="#services" class="btn-zs-primary btn-zs-sm">Explore Capabilities <i class="bi bi-arrow-right"></i></a>
+                <a href="#contact" class="btn-zs-ghost btn-zs-sm">Talk to Our Team</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row g-4 h-100">
+              <div class="col-md-6 reveal delay-2">
+                <div class="spotlight-card bento-card">
+                  <div class="pillar-icon"><i class="bi bi-cpu"></i></div>
+                  <h3>Automation-First AI</h3>
+                  <p>Intelligent workflows, chatbots, and automated calculations embedded directly inside every product to save hours every single day.</p>
+                </div>
+              </div>
+              <div class="col-md-6 reveal delay-3">
+                <div class="spotlight-card bento-card">
+                  <div class="pillar-icon violet"><i class="bi bi-layers"></i></div>
+                  <h3>Resilient Architecture</h3>
+                  <p>Globally fast cloud platforms, search-engineered web products, and dependable offline-first systems chosen strictly for what fits your reality.</p>
+                </div>
+              </div>
+              <div class="col-12 reveal delay-4">
+                <div class="spotlight-card bento-card d-flex flex-column flex-sm-row align-items-sm-center gap-4">
+                  <div class="pillar-icon magenta mb-0 flex-shrink-0"><i class="bi bi-graph-up-arrow"></i></div>
+                  <div>
+                    <h3>Measurable Growth &amp; Reliability</h3>
+                    <p>From automated CO/PO academic attainment to instant retail GST invoicing and Google-indexed websites, we measure success strictly by speed, accuracy, professionalism, and business ROI.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Full-Spectrum Services</div>
+          <h2 class="section-title-lg">Intelligent Solutions for <span class="gradient-text">Every Industry</span></h2>
+          <p class="section-subtitle">End-to-end engineering across web, AI automation, custom ERPs, standalone desktop apps, analytics, design, and academic innovation.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6 reveal delay-1">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon mb-0"><i class="bi bi-laptop"></i></div>
+                <span class="service-num">01</span>
+              </div>
+              <h3>Website &amp; E-Commerce Development</h3>
+              <p>High-performance, mobile-first websites and e-commerce platforms architected for Core Web Vitals, technical SEO, and automated lead capture.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> Semantic SEO &amp; Schema Markup</li>
+                <li><i class="bi bi-check2"></i> E-Commerce &amp; Catalog Automation</li>
+                <li><i class="bi bi-check2"></i> Ultra-Fast Cloud Deployment</li>
+              </ul>
+              <a href="#contact" class="service-cta">Start Your Build <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 reveal delay-2">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon violet mb-0"><i class="bi bi-robot"></i></div>
+                <span class="service-num">02</span>
+              </div>
+              <h3>AI Chatbots &amp; Workflow Automation</h3>
+              <p>Replace manual follow-ups with intelligent 24/7 AI assistants, automated scheduling, Google Sheets pipelines, and multilingual customer support.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> 24/7 Smart AI Chatbots</li>
+                <li><i class="bi bi-check2"></i> Automated Lead &amp; Sheet Sync</li>
+                <li><i class="bi bi-check2"></i> Custom Process Automation</li>
+              </ul>
+              <a href="#contact" class="service-cta">Automate Now <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 reveal delay-3">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon magenta mb-0"><i class="bi bi-bar-chart-line"></i></div>
+                <span class="service-num">03</span>
+              </div>
+              <h3>Data Analytics &amp; Business Intelligence</h3>
+              <p>Turn raw business records into crystal-clear dashboards — sales trends for retailers, customer behavior insights, and real-time KPI tracking.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> Automated Executive Dashboards</li>
+                <li><i class="bi bi-check2"></i> Sales &amp; Inventory Forecasting</li>
+                <li><i class="bi bi-check2"></i> One-Click Report Exports</li>
+              </ul>
+              <a href="#contact" class="service-cta">Unlock Insights <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 reveal delay-1">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon violet mb-0"><i class="bi bi-diagram-3"></i></div>
+                <span class="service-num">04</span>
+              </div>
+              <h3>Custom Enterprise &amp; ERP Systems</h3>
+              <p>Unified operational platforms for colleges, healthcare, and retail — spanning cloud OBE ERPs, patient records, and offline-first billing suites.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> Institutional ERP &amp; OBE Engines</li>
+                <li><i class="bi bi-check2"></i> Offline-First Retail &amp; Inventory</li>
+                <li><i class="bi bi-check2"></i> Healthcare &amp; Multi-Role Workflows</li>
+              </ul>
+              <a href="#contact" class="service-cta">Request Custom ERP <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 reveal delay-2">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon magenta mb-0"><i class="bi bi-palette2"></i></div>
+                <span class="service-num">05</span>
+              </div>
+              <h3>UI/UX Design &amp; Digital Brand Assets</h3>
+              <p>Sharp, modern brand systems that command trust — product UI/UX, restaurant menu cards, promotional banners, and social media design packs.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> Modern Web &amp; App UI/UX</li>
+                <li><i class="bi bi-check2"></i> Brand Identity &amp; Digital Menus</li>
+                <li><i class="bi bi-check2"></i> Promo &amp; Social Graphics</li>
+              </ul>
+              <a href="#contact" class="service-cta">Elevate Your Brand <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 reveal delay-3">
+            <div class="spotlight-card service-card">
+              <div class="service-top">
+                <div class="pillar-icon mb-0"><i class="bi bi-mortarboard"></i></div>
+                <span class="service-num">06</span>
+              </div>
+              <h3>Academic AI &amp; Research Projects</h3>
+              <p>End-to-end engineering guidance for final-year projects, research paper implementations, startup MVPs, and hands-on technical mentorship.</p>
+              <ul class="service-bullets">
+                <li><i class="bi bi-check2"></i> Final-Year AI/ML Project Builds</li>
+                <li><i class="bi bi-check2"></i> Research Paper Implementation</li>
+                <li><i class="bi bi-check2"></i> Startup Prototype &amp; Mentorship</li>
+              </ul>
+              <a href="#contact" class="service-cta">Discuss Your Project <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Solution Banner -->
+        <div class="custom-cta-banner reveal">
+          <div>
+            <div class="mono text-uppercase mb-2" style="font-size:0.74rem;letter-spacing:0.16em;color:var(--zs-cyan);">Custom Engineering</div>
+            <h3 class="mb-2" style="font-size:clamp(1.4rem,2.6vw,1.9rem);">Need a Specialized AI or Automation System?</h3>
+            <p class="mb-0" style="color:var(--zs-text-muted);max-width:600px;">Bring us your hardest operational bottleneck. We design custom AI workflows, institutional platforms, and resilient business software tailored precisely to how your teams think and move.</p>
+          </div>
+          <a href="#contact" class="btn-zs-primary">Schedule Free Consultation <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5-STEP PROCESS ==================== -->
+    <section id="process" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Execution Blueprint</div>
+          <h2 class="section-title-lg">How We Deliver <span class="gradient-text">Excellence</span></h2>
+          <p class="section-subtitle">A transparent, disciplined 5-step workflow designed to eliminate guesswork and ship dependable software on schedule.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="spotlight-card process-step reveal delay-1">
+            <div class="step-badge">01</div>
+            <h3>Discovery &amp; Consultation</h3>
+            <p>Deep analysis of your business workflows, automation opportunities, audience, and objectives to define a clear technical roadmap.</p>
+          </div>
+          <div class="spotlight-card process-step reveal delay-2">
+            <div class="step-badge">02</div>
+            <h3>Solution Development</h3>
+            <p>Agile design and engineering with live preview links so you review progress, give feedback, and stay aligned at every milestone.</p>
+          </div>
+          <div class="spotlight-card process-step reveal delay-3">
+            <div class="step-badge">03</div>
+            <h3>Quality Assurance</h3>
+            <p>Rigorous cross-device testing, edge-case validation, security checks, and speed tuning prior to production launch.</p>
+          </div>
+          <div class="spotlight-card process-step reveal delay-4">
+            <div class="step-badge">04</div>
+            <h3>Deployment &amp; Training</h3>
+            <p>Clean production launch, environment hardening, and structured onboarding so your team adopts the new system with complete confidence.</p>
+          </div>
+          <div class="spotlight-card process-step reveal delay-4">
+            <div class="step-badge">05</div>
+            <h3>Ongoing Support</h3>
+            <p>Continuous maintenance, enhancements, and responsive technical assistance as your operations and automation needs expand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section id="pricing" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Transparent Pricing</div>
+          <h2 class="section-title-lg">Clear Plans. <span class="gradient-text">Zero Hidden Fees.</span></h2>
+          <p class="section-subtitle">Professional, automation-ready solutions crafted for local businesses, startups, shops, and educational institutions.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4 reveal delay-1">
+            <div class="spotlight-card pricing-card">
+              <div class="pricing-tier">Starter</div>
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">5,999</span>
+                <span class="pricing-period">/ project</span>
+              </div>
+              <p class="pricing-desc">Perfect for small businesses, shops &amp; startups launching online.</p>
+              <ul class="pricing-features">
+                <li><i class="bi bi-check-circle-fill"></i> Responsive Business Website (5 pages)</li>
+                <li><i class="bi bi-check-circle-fill"></i> Core Technical SEO Optimization</li>
+                <li><i class="bi bi-check-circle-fill"></i> Automated Lead / Contact Form Sync</li>
+                <li><i class="bi bi-check-circle-fill"></i> Mobile-First Fast Performance</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> E-Commerce Functionality</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Custom Web Applications</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Ongoing Maintenance</li>
+              </ul>
+              <a href="#contact" class="btn-zs-ghost w-100">Get Started</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 reveal delay-2">
+            <div class="spotlight-card pricing-card featured beam-card">
+              <span class="popular-pill">Most Popular</span>
+              <div class="pricing-tier">Business</div>
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">19,999</span>
+                <span class="pricing-period">/ project</span>
+              </div>
+              <p class="pricing-desc">Ideal for growing brands needing automation &amp; e-commerce.</p>
+              <ul class="pricing-features">
+                <li><i class="bi bi-check-circle-fill"></i> Custom Website (Up to 15 pages)</li>
+                <li><i class="bi bi-check-circle-fill"></i> E-Commerce Integration</li>
+                <li><i class="bi bi-check-circle-fill"></i> AI Chatbot Implementation</li>
+                <li><i class="bi bi-check-circle-fill"></i> Advanced SEO &amp; Schema Setup</li>
+                <li><i class="bi bi-check-circle-fill"></i> Social Media Integration</li>
+                <li><i class="bi bi-check-circle-fill"></i> 3 Months Technical Support</li>
+                <li class="disabled"><i class="bi bi-x-circle"></i> Custom ERP / Desktop Solutions</li>
+              </ul>
+              <a href="#contact" class="btn-zs-primary w-100">Choose Business Plan</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 reveal delay-3">
+            <div class="spotlight-card pricing-card">
+              <div class="pricing-tier">Enterprise</div>
+              <div class="pricing-price">
+                <span class="pricing-currency">₹</span>
+                <span class="pricing-amount">39,999</span>
+                <span class="pricing-period">/ project</span>
+              </div>
+              <p class="pricing-desc">For colleges, institutions &amp; established enterprises.</p>
+              <ul class="pricing-features">
+                <li><i class="bi bi-check-circle-fill"></i> Complete Custom Software Platform</li>
+                <li><i class="bi bi-check-circle-fill"></i> Advanced AI Chatbot &amp; Automation</li>
+                <li><i class="bi bi-check-circle-fill"></i> Custom ERP / CRM / Billing System</li>
+                <li><i class="bi bi-check-circle-fill"></i> Data Analytics Dashboard</li>
+                <li><i class="bi bi-check-circle-fill"></i> Multi-User Role Management</li>
+                <li><i class="bi bi-check-circle-fill"></i> 6 Months Technical Support</li>
+                <li><i class="bi bi-check-circle-fill"></i> Priority Response Time</li>
+              </ul>
+              <a href="#contact" class="btn-zs-ghost w-100">Contact for Quote</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center mt-4 mb-0 reveal" style="color:var(--zs-text-muted);font-size:0.92rem;">
+          Need an academic AI research build, custom institutional ERP, or offline-first business suite?
+          <a href="#contact" class="fw-semibold">Request a tailored scope →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section id="faq" class="zs-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="section-header-center reveal">
+              <div class="section-eyebrow"><span class="dot"></span> FAQ</div>
+              <h2 class="section-title-lg">Common <span class="gradient-text">Questions</span></h2>
+              <p class="section-subtitle">Quick clarity on how we engineer, automate, secure, and support your project.</p>
+            </div>
+
+            <div class="faq-list reveal delay-1">
+              <div class="faq-item open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>What services does ZoneSynapse provide?</span>
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+                <div class="faq-body">
+                  <div class="faq-body-inner">
+                    <p>We architect full-spectrum digital and AI systems — autonomous workflows, chatbots, high-performance web platforms, digital commerce, custom institutional ERPs, offline-first retail software, decision intelligence dashboards, product design, and research-grade AI prototypes.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How does automation improve every product you build?</span>
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+                <div class="faq-body">
+                  <div class="faq-body-inner">
+                    <p>Automation is built into our core engineering process. Whether it’s automated GST invoice calculation and stock tracking in desktop billing software, instant CO/PO attainment reporting inside a college ERP, or automated lead capture and AI replies on websites, our systems reduce manual effort and eliminate costly errors.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How long does it take to build a website or custom software?</span>
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+                <div class="faq-body">
+                  <div class="faq-body-inner">
+                    <p>A responsive, SEO-ready business website typically ships in 2–4 weeks. Custom ERPs, desktop billing executables, and advanced AI integrations follow agile sprints with live preview milestones so you can track progress transparently from start to launch.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can you build both cloud platforms and offline-capable software?</span>
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+                <div class="faq-body">
+                  <div class="faq-body-inner">
+                    <p>Yes. Architecture should serve operational reality. We deploy globally distributed cloud platforms where collaboration and scale matter, and fast, self-contained offline-first software where uninterrupted local reliability is non-negotiable.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How do you ensure security and quality across AI solutions?</span>
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+                <div class="faq-body">
+                  <div class="faq-body-inner">
+                    <p>We follow strict engineering discipline: clean modular code, robust data privacy and encryption practices, cross-device QA validation, and comprehensive team training upon deployment, backed by reliable ongoing support.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="zs-section">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <div class="section-eyebrow"><span class="dot"></span> Let's Build Together</div>
+          <h2 class="section-title-lg">Start Your Next <span class="gradient-text">AI Project</span></h2>
+          <p class="section-subtitle">Book a free consultation for a personalized quote on websites, automation, custom ERPs, or standalone desktop software.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5 reveal delay-1">
+            <div class="spotlight-card contact-info-box">
+              <h3>Connect with ZoneSynapse</h3>
+              <p>Reach out directly by phone, WhatsApp, or visit our office in Kurinjipadi, Cuddalore. We respond promptly during business hours.</p>
+
+              <div class="contact-detail-list">
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                  <div>
+                    <h4>Our Location</h4>
+                    <p>510 Main Road, Pudhukuppam,<br>Kurinjipadi, Cuddalore, Tamil Nadu – 607302</p>
+                  </div>
+                </div>
+
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="bi bi-telephone-fill"></i></div>
+                  <div>
+                    <h4>Call Us</h4>
+                    <a href="tel:+918680820922">+91 86808 20922</a>
+                  </div>
+                </div>
+
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="bi bi-whatsapp"></i></div>
+                  <div>
+                    <h4>WhatsApp Chat</h4>
+                    <a href="https://wa.me/918680820922" target="_blank" rel="noopener noreferrer">Chat instantly on WhatsApp →</a>
+                  </div>
+                </div>
+
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon"><i class="bi bi-clock-fill"></i></div>
+                  <div>
+                    <h4>Working Hours</h4>
+                    <p>Monday – Saturday: 9:00 AM – 6:00 PM</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="map-frame">
+                <iframe
+                  title="ZoneSynapse Location Map — Kurinjipadi, Cuddalore"
+                  src="https://www.google.com/maps?q=11.570850,79.606145&z=15&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal delay-2">
+            <div class="spotlight-card contact-form-box">
+              <h3>Send Us a Message</h3>
+              <p>Share your requirements below. Once connected to Google Sheets, every inquiry lands directly in your sheet in real time.</p>
+
+              <!-- Native Form (Ready for Google Sheets Apps Script integration) -->
+              <form id="contact-form" class="zs-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nameInput" class="form-label">Full Name *</label>
+                    <input type="text" name="name" class="form-control" id="nameInput" placeholder="Your full name" autocomplete="name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="emailInput" class="form-label">Email Address *</label>
+                    <input type="email" name="email" class="form-control" id="emailInput" placeholder="you@company.com" autocomplete="email" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="phoneInput" class="form-label">Phone / WhatsApp</label>
+                    <input type="tel" name="phone" class="form-control" id="phoneInput" placeholder="+91 98765 43210" autocomplete="tel">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="serviceSelect" class="form-label">Service / Product *</label>
+                    <select name="subject" class="form-select" id="serviceSelect" required>
+                      <option value="" selected disabled>Choose a service…</option>
+                      <option value="Website / E-Commerce Development">Website / E-Commerce Development</option>
+                      <option value="AI Chatbot &amp; Automation">AI Chatbot &amp; Workflow Automation</option>
+                      <option value="Custom College / Business ERP">Custom College / Business ERP</option>
+                      <option value="Offline-First Billing &amp; Inventory Suite">Offline-First Billing &amp; Inventory Suite</option>
+                      <option value="Data Analytics &amp; BI Dashboard">Data Analytics &amp; BI Dashboard</option>
+                      <option value="UI/UX Design &amp; Branding">UI/UX Design &amp; Branding</option>
+                      <option value="Academic AI / Software Project">Academic AI / Software Project</option>
+                      <option value="Other / Custom Inquiry">Other / Custom Inquiry</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="messageInput" class="form-label">Project Details *</label>
+                    <textarea name="message" class="form-control" id="messageInput" placeholder="Tell us about your project goals, timeline, or automation needs…" required></textarea>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <div class="form-status loading" id="form-loading" role="status">
+                    <span class="mini-spinner"></span>
+                    <span>Sending your message securely…</span>
+                  </div>
+                  <div class="form-status error" id="form-error" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span id="form-error-text">Something went wrong. Please try again.</span>
+                  </div>
+                  <div class="form-status success" id="form-success" role="status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Message received! We'll get back to you shortly.</span>
+                  </div>
+
+                  <button type="submit" class="btn-zs-primary w-100" id="form-submit-btn">
+                    Send Message <i class="bi bi-send-fill"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <footer id="footer" class="footer light-background">
-
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="zs-footer">
     <div class="container">
-      <div class="row gy-3">
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-geo-alt icon"></i>
-          <div class="address">
-            <h4>Address</h4>
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p></p>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <a href="#hero" class="brand-link mb-3">
+            <span class="brand-logo-wrap">
+              <img src="assets/img/zonesynapse-logo.jpg" alt="ZoneSynapse Logo">
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Zone<span class="gradient-text">Synapse</span></span>
+              <span class="brand-tagline">Ideas • Code • Impact</span>
+            </span>
+          </a>
+          <p style="color:var(--zs-text-muted);font-size:0.9rem;max-width:340px;" class="mt-3">
+            Automation-first AI solutions, customized ERPs, SEO-engineered web platforms, and standalone desktop billing software built with precision.
+          </p>
+          <div class="social-row mt-3">
+            <a href="https://wa.me/918680820922" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
           </div>
-
         </div>
 
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-telephone icon"></i>
-          <div>
-            <h4>Contact</h4>
-            <p>
-              <strong>Phone:</strong> <span>+91 8680820922</span><br>
-              <strong>Email:</strong> <span>info@example.com</span><br>
-            </p>
-          </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </div>
 
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-clock icon"></i>
-          <div>
-            <h4>Opening Hours</h4>
-            <p>
-              <strong>Mon-Sat:</strong> <span>9AM - 6PM</span><br>
-              <strong>Sunday</strong>: <span>Closed</span>
-            </p>
-          </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4 class="footer-heading">Featured Products</h4>
+          <ul class="footer-links">
+            <li><a href="https://refurb360.in" target="_blank" rel="noopener noreferrer">Refurb360 Website ↗</a></li>
+            <li><a href="https://zonesynapse-ckcet-obe.pages.dev" target="_blank" rel="noopener noreferrer">OutcomeX — OBE ERP ↗</a></li>
+            <li><a href="#products">Tiles Retail Billing Suite</a></li>
+          </ul>
         </div>
 
         <div class="col-lg-3 col-md-6">
-          <h4>Follow Us</h4>
-          <div class="social-links d-flex">
-            <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
-          </div>
+          <h4 class="footer-heading">Contact</h4>
+          <ul class="footer-links">
+            <li style="color:var(--zs-text-muted);font-size:0.88rem;">510 Main Road, Pudhukuppam,<br>Kurinjipadi, Cuddalore, TN – 607302</li>
+            <li><a href="tel:+918680820922"><i class="bi bi-telephone me-2 text-info"></i>+91 86808 20922</a></li>
+            <li style="color:var(--zs-text-muted);font-size:0.88rem;"><i class="bi bi-clock me-2 text-info"></i>Mon–Sat: 9:00 AM – 6:00 PM</li>
+          </ul>
         </div>
+      </div>
 
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <strong class="footer-brand-strong">ZoneSynapse</strong>. All Rights Reserved.</span>
+        <span class="mono" style="letter-spacing:0.14em;font-size:0.74rem;color:var(--zs-text-muted);">IDEAS • CODE • IMPACT</span>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Zone Synapse</strong> <span>All Rights Reserved</span></p>
-    </div>
-
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#hero" id="scroll-top" class="scroll-top-btn" aria-label="Scroll to top">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <!-- Animated Full-Body Cartoon AI Character Assistant: "Zyn" -->
+  <div class="bot-panel" id="bot-panel" role="dialog" aria-label="Zyn — ZoneSynapse AI Companion" aria-hidden="true">
+    <div class="bot-header">
+      <div class="bot-header-info">
+        <div class="bot-mini-avatar"><i class="bi bi-stars"></i></div>
+        <div>
+          <h4>Zyn • ZoneSynapse AI</h4>
+          <span>● Ready to assist</span>
+        </div>
+      </div>
+      <button type="button" class="bot-close" id="bot-close" aria-label="Close AI Assistant"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="bot-messages" id="bot-messages">
+      <div class="bot-msg ai">Hi! I’m <strong>Zyn</strong>, your ZoneSynapse guide. Ask me about our applied AI capabilities, selected work, architecture, or how to start a project.</div>
+    </div>
+    <div class="bot-quick-chips">
+      <button type="button" class="bot-chip" data-q="What solutions do you provide?">Capabilities</button>
+      <button type="button" class="bot-chip" data-q="Show me your pricing plans">Pricing</button>
+      <button type="button" class="bot-chip" data-q="Tell me about your ERP and offline software">Enterprise Systems</button>
+      <button type="button" class="bot-chip" data-q="How can I contact ZoneSynapse?">Contact</button>
+    </div>
+    <form class="bot-input-row" id="bot-form">
+      <input type="text" id="bot-input" placeholder="Ask Zyn anything…" autocomplete="off" aria-label="Message Zyn">
+      <button type="submit" class="bot-send-btn" aria-label="Send message"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
 
-  <!-- Vendor JS Files -->
+  <div class="mascot-dock" id="mascot-dock">
+    <button type="button" class="mascot-speech" id="mascot-speech" aria-label="Chat with Zyn">
+      Hi! Need help? <strong>Ask Zyn</strong>
+    </button>
+
+    <button type="button" class="bot-launcher" id="bot-launcher" aria-label="Open Zyn AI Companion" aria-expanded="false" aria-controls="bot-panel">
+      <span class="bot-online-dot" aria-hidden="true"></span>
+      <!-- Bespoke Vector Cartoon AI Companion (Waving, Hovering, Blinking, Happy Eyes, Thruster Glow) -->
+      <svg class="zyn-svg" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="zynShell" x1="28" y1="20" x2="92" y2="102" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="55%" stop-color="#e2e8f0"/>
+            <stop offset="100%" stop-color="#94a3b8"/>
+          </linearGradient>
+          <linearGradient id="zynVisor" x1="34" y1="30" x2="86" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0a1228"/>
+            <stop offset="100%" stop-color="#050814"/>
+          </linearGradient>
+          <linearGradient id="zynAccent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22e6ff"/>
+            <stop offset="52%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#f472b6"/>
+          </linearGradient>
+          <radialGradient id="zynOrbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22e6ff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#22e6ff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Hover Shadow on Ground -->
+        <ellipse class="zyn-hover-shadow" cx="60" cy="120" rx="28" ry="6" fill="#22e6ff" opacity="0.32"/>
+
+        <g class="zyn-body-float">
+          <!-- Anti-gravity Hover Thruster Cone -->
+          <path class="zyn-thruster" d="M46 98 L60 116 L74 98 Z" fill="url(#zynOrbGlow)"/>
+
+          <!-- Left Arm (Relaxed / Breathing) -->
+          <g class="zyn-arm-left">
+            <rect x="20" y="69" width="13" height="24" rx="6.5" fill="url(#zynShell)" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="26.5" cy="91" r="4.5" fill="#22e6ff"/>
+          </g>
+
+          <!-- Right Arm (Articulated Waving Greeting Hand!) -->
+          <g class="zyn-arm-wave">
+            <rect x="87" y="54" width="13" height="25" rx="6.5" transform="rotate(26 93 74)" fill="url(#zynShell)" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="101" cy="54" r="6" fill="url(#zynAccent)"/>
+            <!-- Cute tiny wave spark lines -->
+            <path d="M108 43 L113 40" stroke="#22e6ff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M110 51 L115 51" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Torso Chassis -->
+          <rect x="36" y="65" width="48" height="34" rx="16" fill="url(#zynShell)" stroke="#cbd5e1" stroke-width="1.2"/>
+          <!-- Glowing Chest Synapse Core -->
+          <circle cx="60" cy="82" r="9" fill="#0b1120" stroke="url(#zynAccent)" stroke-width="2"/>
+          <path d="M56 79 H64 L57 85 H65" stroke="#22e6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Tiny Hover Feet/Stabilizers -->
+          <ellipse cx="48" cy="100" rx="8" ry="4" fill="#1e293b"/>
+          <ellipse cx="72" cy="100" rx="8" ry="4" fill="#1e293b"/>
+
+          <!-- Antenna with Glowing Synapse Orb -->
+          <g class="zyn-antenna">
+            <line x1="60" y1="24" x2="60" y2="11" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="60" cy="9" r="9" fill="url(#zynOrbGlow)"/>
+            <circle cx="60" cy="9" r="4.8" fill="url(#zynAccent)"/>
+          </g>
+
+          <!-- Side Ear Nodes -->
+          <rect x="24" y="39" width="7" height="16" rx="3.5" fill="url(#zynAccent)"/>
+          <rect x="89" y="39" width="7" height="16" rx="3.5" fill="url(#zynAccent)"/>
+
+          <!-- Head Shell (Sleek Rounded Sci-Fi Helmet) -->
+          <rect x="29" y="23" width="62" height="44" rx="20" fill="url(#zynShell)" stroke="#e2e8f0" stroke-width="1.2"/>
+          <!-- Visor Screen -->
+          <rect x="36" y="30" width="48" height="29" rx="12" fill="url(#zynVisor)" stroke="#1e293b" stroke-width="1.4"/>
+          <!-- Subtle Glass Reflection on Visor -->
+          <path d="M41 35 Q50 32 60 33" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Animated Expressive Eyes -->
+          <g class="zyn-eye-group">
+            <!-- Normal Blinking Eyes -->
+            <g class="zyn-eye-normal">
+              <rect x="44" y="39" width="9" height="11" rx="4.5" fill="#22e6ff"/>
+              <circle cx="47.5" cy="42.5" r="1.8" fill="#ffffff"/>
+              <rect x="67" y="39" width="9" height="11" rx="4.5" fill="#e879f9"/>
+              <circle cx="70.5" cy="42.5" r="1.8" fill="#ffffff"/>
+            </g>
+            <!-- Happy Curved Eyes on Hover / Open -->
+            <g class="zyn-eye-happy">
+              <path d="M43 45 Q48.5 38 54 45" stroke="#22e6ff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path d="M66 45 Q71.5 38 77 45" stroke="#f472b6" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            </g>
+          </g>
+
+          <!-- Cute Subtle Smile -->
+          <path d="M55 52 Q60 55.5 65 52" stroke="url(#zynAccent)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Command Palette (Cmd+K / Ctrl+K) -->
+  <div class="cmdk-backdrop" id="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="ZoneSynapse Quick Command Palette" aria-hidden="true">
+    <div class="cmdk-modal">
+      <div class="cmdk-search-row">
+        <i class="bi bi-terminal"></i>
+        <input type="text" id="cmdk-input" placeholder="Type a section, product, or action…" autocomplete="off" aria-label="Search commands">
+        <kbd class="cmdk-kbd">ESC</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+      <div class="cmdk-footer">
+        <span>↑↓ Navigate • ↵ Open</span>
+        <span>ZoneSynapse Command</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor JS -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
-  <!-- Main JS File -->
+  <!-- Main Bespoke Interactive JS -->
   <script src="assets/js/main.js"></script>
-
 </body>
 
 </html>
